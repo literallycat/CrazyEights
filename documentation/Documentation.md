@@ -4,7 +4,9 @@
 
 Crazy eights was the first program I was going to tackle, as my experience and skill in C++ exceeds my knowledge in python, after working through some of the examples given in workshops I had sketched up the flowchart for the 3 main sections of the program, Initialisation, Player Turns and Scoring.
 
-<img src="CrazyEightsFlowchart.png" alt="Alt text" width="300" height="500">
+<img src="imgs/CrazyEightsFlowchart.png" alt="Alt text" width="300" height="500">
+
+The flowchart was designed from the start to be modular in its implementation, so i could focus on getting one section of it done and then stitching it together with the rest of the functions to create the finished game.
 
 My idea was the same as the rules of crazy eights given to us but with the balancing change of issuing 7 cards in a 2 player game compared to 5 all the time to put it closer to the more commonly played version.
 
@@ -12,30 +14,30 @@ While we were given access to a number of basic template files, I chose to creat
 
 To start off, I created the C++ source and header files for each system I would need to implement, I also created a git repository to track my changes incase regressions were introduced.
 
-![](initalSourceSetup.png)
+![](imgs/initalSourceSetup.png)
 
 After creating this I started to implement the Card deck, as it's the simplest thing to write. My deck class contains a constructor which allows you to specify whether it is a discard pile or a draw pile, if discard pile is selected it will not generate the cards or allow you to draw from it.
 
-![](img_3.png)
+![](imgs/img_3.png)
 
-<img src="img_4.png" alt="Alt text" width="400" height="300">
+<img src="imgs/img_4.png" alt="Alt text" width="400" height="300">
 
 Deck generation is achieved by a nested for loop generating 13 card for 4 suits and placing them into a private vector to make sure that the class has full control over the deck. I then implemented helper functions to draw cards, add cards (if discard pile)
 
 The deck vector contains its own class of cards, this class is header-only as I found having it as a traditional cpp+h structure harder to read for such a simple class. its values are set at creation, and you can only get values from it.
 
-![](img_1.png)
+![](imgs/img_1.png)
 
 Using a guide on how to use operators I added a feature allowing the c++ standard library to use its own comparison functions for cleaner code in other sections
 
 
 I intentionally designed the program to be extensible with virtual member functions, this allows other code to override the behaviour of a function to change how it works, this is used here to give the program support for multiple frontends.
 
-<img src="Screenshot%202026-11-23%20at%2014.07.10.png" alt="Alt text" width="300" height="50">
+<img src="imgs/Screenshot%202026-11-23%20at%2014.07.10.png" alt="Alt text" width="300" height="50">
 
 this can then be changed by other c++ files.
 
-<img src="Screenshot%202026-11-23%20at%2014.08.04.png" alt="Alt text" width="500" height="200">
+<img src="imgs/Screenshot%202026-11-23%20at%2014.08.04.png" alt="Alt text" width="500" height="200">
 
 I started expanding this with an "interfaces" system allowing the user facing interface to be swapped out at build time with the build flags system available in CMake.
 
@@ -56,13 +58,13 @@ if the players hand is then empty, time to start scoring `doScoring()`
 
 scoring is calculated with all the values of other players hands added up and then added to the winning player, this is done with a method in the player class called `getHandScore()` which is then summed for all players and added to the winning players hand with `setScore()`
 
-![](img.png)
+![](imgs/img.png)
 
 A bug I discovered quite late in working on the project was that on macOS, my score would be returned correctly, however on Windows it would return wildly different values to what I expected, the cause of this was uninitialized memory.
 
 For security reasons, macOS will zero out memory pages once they are freed, however on Windows, it will keep whatever was in there beforehand and hand a page over that still has data in it.
 
-![](img_2.png)
+![](imgs/img_2.png)
 
 This was an easy fix by just setting the value of `_score` to 0 in the constructor so its always initialised.
 
@@ -88,7 +90,7 @@ I started off by implementing the bare amount to get the basic idea of the progr
 * Responding whether it was too high or too low
 * ending the program if they got the right answer
 
-![](img_5.png)
+![](imgs/img_5.png)
 
 I made sure to add robust input checking preventing floating point entries, numbers greater than 100 and less than 1. the try; except block will catch all non number input, when invalid input is entered it will repeat the question until the input is valid.
 
@@ -96,7 +98,7 @@ Every guess increments a "tries" variable that is used for the leaderboard.
 
 After a correct guess, the program asks for initials so that it can write your score to the leaderboard, this contains checking to make sure that it doesn't exceed 3 characters, after this it gets written to a 2D array and the player is asked if they want to play again.
 
-![](img_6.png)
+![](imgs/img_6.png)
 
 To meet the requirement the leaderboard must be sorted but using an algorithm implemented by hand instead of included in any library
 
@@ -112,10 +114,10 @@ I referenced two sites containing pseudocode in order to help me implement this 
 
 After this, I modified the algorithm to make sure that it was aware of the fact that I was using a 2-dimensional array to implement both names and guesses 
 
-![](img_7.png)
+![](imgs/img_7.png)
 
 I added a small test to the algorithm that I could independently verify that the algorithm was functional
 
-![](img_8.png)
+![](imgs/img_8.png)
 
 ###### generated with padoc + weasyprint
