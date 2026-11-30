@@ -28,7 +28,6 @@ The deck vector contains its own class of cards, this class is header-only as I 
 
 Using a guide on how to use operators I added a feature allowing the c++ standard library to use its own comparison functions for cleaner code in other sections
 
-Suits are handled with a custom enum library (https://github.com/aantron/better-enums) which allows me to directly cast enums to strings, integers and also do direct comparisons with them easily.
 
 I intentionally designed the program to be extensible with virtual member functions, this allows other code to override the behaviour of a function to change how it works, this is used here to give the program support for multiple frontends.
 
