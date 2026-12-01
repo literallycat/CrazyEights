@@ -1,7 +1,7 @@
 //
 // Created by jack on 26/11/2026.
 //
-
+// Test class for simulating gameplay with between 2-7 people
 
 #include <iostream>
 #include <list>
@@ -13,7 +13,9 @@
 using namespace std;
 
 int main() {
+    // named after hyperpop artists (and my own characters)
     std::array<std::string,7> botName = {"April", "Jane", "Quinn", "Noelle", "Sophie","Nina","Lowri"};
+   // mainly lifted code from CommandLine.cpp - see there for code info
     int NumOfPlayers;
     list<Player> players;
     do{
@@ -48,8 +50,7 @@ Card Player::chooseCard(Card topCard) {
         }
         counter++;
     }
-
-
+    // chooses a random playable card
     std::random_device rd;
     std::mt19937 eng(rd());
     std::uniform_int_distribution<> distr(0, playableCards.size() - 1);
@@ -65,7 +66,7 @@ void GameState::playerWon(Player &player) {
     std::cout << "they now have " << player.getPlayerScore() <<  " points!" << std::endl;
     std::exit(9999);
 }
-
+// random selection as well (theres no logic here as I only need to know the game works)
 Suit GameState::declareNewSuit() {
     return Suit::_from_integral(rand() % 3);
 }

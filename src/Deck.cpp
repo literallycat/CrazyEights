@@ -1,11 +1,10 @@
 //
 // Created by jack on 29/10/2026.
 //
-
+// 52 Card deck creation and management
 #include "../include/Deck.h"
 
 #include <algorithm>
-#include <iostream>
 #include <random>
 
 Deck::Deck(const bool discard) {
@@ -20,7 +19,7 @@ Card Deck::draw() {
     if (_discard) {
         throw std::logic_error("Deck::draw() on discard pile!!");
     }
-    Card drawn = _cards.front();
+    const Card drawn = _cards.front();
     _cards.erase(_cards.begin());
     return drawn;
 }
@@ -36,19 +35,19 @@ void Deck::shuffle()
     std::ranges::shuffle(this->_cards, g);
 }
 
-// void Deck::injectDeck(Deck &deck) {
-//     _cards.swap()
-// }
+
 
 bool Deck::isEmpty() const {
     if (_cards.empty()) {
         return true;
     }
+    // return stops the function so this is fine
     return false;
 }
 
 Card Deck::getTopCard() const {
     if (!_discard) {
+        // prevents cheating
         throw std::logic_error("Deck::getTopCard() on draw pile!!");
     }
     return _cards.front();
@@ -57,32 +56,15 @@ Card Deck::getTopCard() const {
 void Deck::addCard(const Card& card) {
     _cards.insert(_cards.begin(),card);
 }
-
+// flipping for switching the decks around
 void Deck::flip() {
     _discard = !_discard;
 }
-
-// std::string Deck::Num2Suit(const int number) {
-//     switch (number) {
-//         case 0:
-//             return "Diamonds";
-//         case 1:
-//             return "Clubs";
-//         case 2:
-//             return "Hearts";
-//         case 3:
-//             return "Spades";
-//         default: return "";
-//     }
-// }
-
+// simple 52 card deck generation
 void Deck::_generate() {
     for (int i = 0; i < 4; ++i) {
         for (int j = 0; j < 13; ++j) {
-            Card card = _cards.emplace_back(j+1,Suit::_from_integral(i));
-#ifdef SUPERLOGGING
-            std::cout << card.getValStr() << " of " << card.getSuit() << std::endl;
-#endif
+            _cards.emplace_back(j+1,Suit::_from_integral(i));
         }
     }
 }

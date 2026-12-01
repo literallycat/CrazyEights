@@ -19,7 +19,7 @@ class GameState {
     public:
     explicit GameState(const std::list<Player>& players);
     void mainLoop();
-    Card getTopCard() const;
+    [[nodiscard]] Card getTopCard() const;
     int doScoring(Player& player);
     virtual void playerWon(Player& player);
     virtual Suit declareNewSuit();

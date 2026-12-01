@@ -5,7 +5,6 @@
 #ifndef CRAZYEIGHTS_PLAYER_H
 #define CRAZYEIGHTS_PLAYER_H
 #pragma once
-#include <list>
 #include <string>
 
 #include "Card.h"
@@ -17,11 +16,11 @@ class Player {
     std::vector<Card> _cards;
     int _score;
 public:
-    Player(const std::string& name);
+    explicit Player(const std::string& name);
     std::vector<Card> getCards();
     std::string getName();
     int getHandScore();
-    int getPlayerScore();
+    int getPlayerScore() const;
     void setScore(int score);
     void setName(const std::string& name);
     std::vector<Card> drawCard(Deck *deck);

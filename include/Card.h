@@ -8,8 +8,9 @@
 #pragma once
 #include <string>
 #include "vendor/enum.h"
-
+// define the enum
 BETTER_ENUM(Suit, int, Diamonds,Clubs,Hearts,Spades);
+
 class Card {
     int _internalVal = 0;
     // default to make the compiler happy

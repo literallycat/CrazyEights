@@ -6,7 +6,7 @@ Crazy eights was the first program I was going to tackle, as my experience and s
 
 <img src="imgs/CrazyEightsFlowchart.png" alt="Alt text" width="300" height="500">
 
-The flowchart was designed from the start to be modular in its implementation, so i could focus on getting one section of it done and then stitching it together with the rest of the functions to create the finished game.
+The flowchart was designed from the start to be modular in its implementation, so I could focus on getting one section of it done and then stitching it together with the rest of the functions to create the finished game.
 
 My idea was the same as the rules of crazy eights given to us but with the balancing change of issuing 7 cards in a 2 player game compared to 5 all the time to put it closer to the more commonly played version.
 
@@ -41,7 +41,7 @@ this can then be changed by other c++ files.
 
 I started expanding this with an "interfaces" system allowing the user facing interface to be swapped out at build time with the build flags system available in CMake.
 
-I only ended up creating a bot interface for automated testing and the required command line interface, i had plans for a tui system but i was not able to implement it due to time constraints.
+I only ended up creating a bot interface for automated testing and the required command line interface, I had plans for a tui system, but I was not able to implement it due to time constraints.
 
 I also created a main `GameState` class which is responsible for abstracting the game loop and communication with all other parts of the game away from the main interface, so all that has to be done is instantiating the `GameState` class and running the `mainLoop()` method. This takes in a vector of `Player` classes which gives the program full control on how players are created in the game.
 
@@ -68,7 +68,7 @@ For security reasons, macOS will zero out memory pages once they are freed, howe
 
 This was an easy fix by just setting the value of `_score` to 0 in the constructor so its always initialised.
 
-To find edge cases late in development, i created a special bot interface that would simulate a number of the people playing the game very quickly, this testing helped discover multiple bugs in the program including the above-mentioned scoring bug and also issues with declaring suits.
+To find edge cases late in development, I created a special bot interface that would simulate a number of the people playing the game very quickly, this testing helped discover multiple bugs in the program including the above-mentioned scoring bug and also issues with declaring suits.
 
 In conclusion this project helped me refresh my memory in c++ and introduced me to some practices that I wasn't fully familiar with.
 
@@ -102,7 +102,7 @@ After a correct guess, the program asks for initials so that it can write your s
 
 To meet the requirement the leaderboard must be sorted but using an algorithm implemented by hand instead of included in any library
 
-The leaderboard class contains a function that calls my sorting algorithm in a seperate file. The algorithm I chose was heapsort. It works by creating a binary tree of the values, then moves the biggest element in that tree to the end. This is repeated until the list is sorted.
+The leaderboard class contains a function that calls my sorting algorithm in a separate file. The algorithm I chose was heapsort. It works by creating a binary tree of the values, then moves the biggest element in that tree to the end. This is repeated until the list is sorted.
 
 While slower than other algorithms such as quicksort, it is simpler to implement and has a better worst case performance of O(n log n).
 

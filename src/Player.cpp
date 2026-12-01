@@ -1,7 +1,7 @@
 //
 // Created by jack on 29/10/2026.
 //
-
+// a player in the game!
 #include "../include/Player.h"
 
 #include <algorithm>
@@ -23,12 +23,11 @@ std::string Player::getName() {
     return this->_name;
 }
 
-
+// this is the "keeping track of its own score" i was talking about
 int Player::getHandScore() {
     int handValue = 0;
     for (auto cards: this->_cards) {
-        int cardVal = cards.getVal();
-        if (cardVal == 8) {
+        if (int cardVal = cards.getVal(); cardVal == 8) {
             handValue += 50;
         } else if (cardVal >=10) {
             handValue += 10;
@@ -39,7 +38,7 @@ int Player::getHandScore() {
     return handValue;
 }
 
-int Player::getPlayerScore() {return this->_score;}
+int Player::getPlayerScore() const {return this->_score;}
 
 void Player::setScore(int score) {
     this->_score = score;
@@ -63,8 +62,7 @@ std::vector<Card> Player::drawCard(Deck *deck, int number) {
 }
 // uses the operator created in the card class
 Card Player::removeCard(const Card card) {
-    auto it = std::ranges::find(this->_cards.begin(), this->_cards.end(), card);
-    if (it != this->_cards.end()) {
+    if (auto it = std::ranges::find(this->_cards.begin(), this->_cards.end(), card); it != this->_cards.end()) {
         this->_cards.erase(it);
     }
     return card;

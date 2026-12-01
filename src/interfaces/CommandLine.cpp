@@ -15,6 +15,7 @@ int main() {
     do{
         cout << "enter number of players: " << endl;
         cin >> NumOfPlayers;
+        // error checking
         if (cin.fail()) {
             cin.clear();
             cin.ignore();
@@ -40,6 +41,7 @@ int main() {
 Card Player::chooseCard(Card topCard) {
     std::cout << "the top card is: " << topCard.getValStr() << " of " << topCard.getSuit() << std::endl;
     std::cout << this->getName() << ", Choose your card: " << endl;
+    // prints out available cards
     int counter = 1;
     for (auto card: this->_cards) {
         cout << counter << ": " << card.getValStr() << " of " << card.getSuit() << endl;
@@ -49,15 +51,16 @@ Card Player::chooseCard(Card topCard) {
     cin >> selectedCard;
     return _cards[selectedCard-1];
 }
-
+// doesn't do anything, just makes the user aware.
 void Player::mustDraw(Card topCard) {
     std::cout << "Must draw player" << std::endl;
 
 }
-
+// game end
 void GameState::playerWon(Player &player) {
     std::cout << "player " << player.getName() <<  "won!" << std::endl;
     std::cout << "they now have " << player.getPlayerScore() <<  "points!" << std::endl;
+    std::exit(9999);
 }
 
 Suit GameState::declareNewSuit() {
@@ -67,11 +70,13 @@ Suit GameState::declareNewSuit() {
     while (!valid) {
         std::cout << "select your desired suit: " << std::endl;
         for (size_t index = 0; index < Suit::_size(); ++index) {
+            // this library also lets you read enums as strings which is really nice
             const char  *name = Suit::_names()[index];
             std::cout << index+1 << ": " << name << " " << std::endl;
         }
         std::cout << std::endl;
         cin >> selectedSuit;
+        // validation of the suit using the custom library
         if (cin.fail() || !Suit::_is_valid(selectedSuit-1)) {
             cin.clear();
             cin.ignore();

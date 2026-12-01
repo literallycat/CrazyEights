@@ -1,7 +1,7 @@
 //
 // Created by jack on 07/11/2026.
 //
-
+// Main gameplay loop of the game
 #include "../include/GameState.h"
 
 #include <algorithm>
@@ -14,7 +14,7 @@ void GameState::runTurn(Player& player) {
          swapDecks();
     }
     std::list<Card> playableCards;
-    auto discardCard = _discard.getTopCard();
+    const auto discardCard = _discard.getTopCard();
     // pre-calculate valid card placements
     do {
         for (auto card: player.getCards()) {
@@ -25,6 +25,7 @@ void GameState::runTurn(Player& player) {
         if (playableCards.empty()) {
             player.mustDraw(_discard.getTopCard());
             if (_deck.isEmpty()) {
+                // draw deck is empty! swap them
                 swapDecks();
             }
             player.drawCard(&_deck);
@@ -32,10 +33,11 @@ void GameState::runTurn(Player& player) {
     } while (playableCards.empty());
     bool validSelection = false;
     do {
+        // if the player's card is valid
         if (Card chosen = player.chooseCard(_discard.getTopCard()); std::ranges::contains(playableCards, chosen)) {
             validSelection = true;
             if (chosen.getVal() == 8) {
-                Suit suit = declareNewSuit();
+                const Suit suit = declareNewSuit();
                 _discard.addCard(Card(8,suit));
             }
             else {
@@ -52,22 +54,20 @@ void GameState::runTurn(Player& player) {
 
 }
 
-
+// the draw deck becomes the discard
 void GameState::swapDecks() {
     std::swap(_deck, _discard);
     _deck.flip();
     _discard.flip();
-    Card discardCard = _deck.draw();
+    const Card discardCard = _deck.draw();
     _discard.addCard(discardCard);
     _deck.shuffle();
-    std::cout << "swap!";
 }
-
+// constructor / inital drawing
 GameState::GameState(const std::list<Player>& players) : _deck(false), _discard(true) {
     this->_players = players;
     const int NumOfPlayers = players.size();
     for (auto& player: _players) {
-        std::cout << player.getName() << std::endl;
         if (NumOfPlayers == 2) {
             player.drawCard(&_deck, 7);
         } else {
@@ -76,7 +76,7 @@ GameState::GameState(const std::list<Player>& players) : _deck(false), _discard(
     }
     _discard.addCard(_deck.draw());
 }
-
+// the main program only needs to call this once for everything to start!
 void GameState::mainLoop() {
     while (true) {
         for (Player& player : _players) {
@@ -88,6 +88,7 @@ void GameState::mainLoop() {
 Card GameState::getTopCard() const {
     return _discard.getTopCard();
 }
+// each player keeps track of its own score and reports back to GameState
 int GameState::doScoring(Player& player) {
     int playerScore =0;
     for (auto players: _players) {
