@@ -25,7 +25,7 @@ int main() {
         }else if (NumOfPlayers > 7 ) {
             cout << "too many players to start a game!" << endl;
         }
-    } while (NumOfPlayers <=     1);
+    } while (NumOfPlayers <=     1 || NumOfPlayers > 7);
     for (int i = 0; i < NumOfPlayers; i++) {
         std::string name;
         cout << "enter player name: ";
@@ -39,35 +39,46 @@ int main() {
 
 
 Card Player::chooseCard(Card topCard) {
-    // clear the screen platform dependly
-#if defined _WIN32
-    system("cls");
-#elif defined (__LINUX__) || defined(__gnu_linux__) || defined(__linux__)
-    system("clear");
-#elif defined (__APPLE__)
-    system("clear");
-#endif
-    std::cout << "the top card is: " << topCard.getValStr() << " of " << topCard.getSuit() << std::endl;
-    std::cout << this->getName() << ", Choose your card: " << endl;
-    // prints out available cards
-    int counter = 1;
-    for (auto card: this->_cards) {
-        cout << counter << ": " << card.getValStr() << " of " << card.getSuit() << endl;
-        counter++;
-    }
     int selectedCard;
-    cin >> selectedCard;
+
+    bool valid = false;
+    do {
+        // clear the screen platform dependly
+        valid = true;
+#if defined _WIN32
+        system("cls");
+#elif defined (__LINUX__) || defined(__gnu_linux__) || defined(__linux__)
+        system("clear");
+#elif defined (__APPLE__)
+        system("clear");
+#endif
+        std::cout << "the top card is: " << topCard.getValStr() << " of " << topCard.getSuit() << std::endl;
+        std::cout << this->getName() << ", Choose your card: " << endl;
+        // prints out available cards
+        int counter = 1;
+        for (auto card: this->_cards) {
+            cout << counter << ": " << card.getValStr() << " of " << card.getSuit() << endl;
+            counter++;
+        }
+        cin >> selectedCard;
+        if (selectedCard <= 0) {
+            cin.clear();
+            cin.ignore();
+            std::cout << "invalid input! " << std::endl;
+            valid = false;
+        }
+    } while (!valid);
     return _cards[selectedCard-1];
 }
 // doesn't do anything, just makes the user aware.
 void Player::mustDraw(Card topCard) {
-    std::cout << "Must draw player" << std::endl;
+    std::cout << "Must draw " << _name << std::endl;
 
 }
 // game end
 void GameState::playerWon(Player &player) {
-    std::cout << "player " << player.getName() <<  "won!" << std::endl;
-    std::cout << "they now have " << player.getPlayerScore() <<  "points!" << std::endl;
+    std::cout << "player " << player.getName() <<  " won!" << std::endl;
+    std::cout << "they now have " << player.getPlayerScore() <<  " points!" << std::endl;
     std::exit(9999);
 }
 

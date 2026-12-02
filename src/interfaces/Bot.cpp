@@ -30,7 +30,7 @@ int main() {
         } else if (NumOfPlayers > 7 ) {
             cout << "too many players to start a game!" << endl;
         }
-    } while (NumOfPlayers <= 1);
+    } while (NumOfPlayers <= 1 || NumOfPlayers > 7);
     for (int i = 0; i <= NumOfPlayers-1; i++) {
         players.emplace_back(botName[i]);
     }
@@ -58,7 +58,7 @@ Card Player::chooseCard(Card topCard) {
 }
 
 void Player::mustDraw(Card topCard) {
-    std::cout << "Must draw player" << std::endl;
+    std::cout << "Must draw " << _name << std::endl;
 }
 
 void GameState::playerWon(Player &player) {
