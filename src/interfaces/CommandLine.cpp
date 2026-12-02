@@ -39,6 +39,13 @@ int main() {
 
 
 Card Player::chooseCard(Card topCard) {
+#if defined _WIN32
+    system("cls");
+#elif defined (__LINUX__) || defined(__gnu_linux__) || defined(__linux__)
+    system("clear");
+#elif defined (__APPLE__)
+    system("clear");
+#endif
     std::cout << "the top card is: " << topCard.getValStr() << " of " << topCard.getSuit() << std::endl;
     std::cout << this->getName() << ", Choose your card: " << endl;
     // prints out available cards
