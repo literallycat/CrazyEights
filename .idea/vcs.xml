@@ -2,6 +2,5 @@
 <project version="4">
   <component name="VcsDirectoryMappings">
     <mapping directory="" vcs="Git" />
-    <mapping directory="$PROJECT_DIR$/documentation/build/01_Interactive_Application/Number_Guessing_Engine" vcs="Git" />
   </component>
 </project>

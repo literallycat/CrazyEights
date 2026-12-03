@@ -15,3 +15,4 @@
 ## C++ workshop
 <img src="imgs/Screenshot 2026-11-30 at 10.57.33.png" alt="Alt text" width="500" height="500">
 
+###### built with padoc + weasyprint

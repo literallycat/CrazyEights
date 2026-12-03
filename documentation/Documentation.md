@@ -120,4 +120,16 @@ I added a small test to the algorithm that I could independently verify that the
 
 ![](imgs/img_8.png)
 
-###### generated with padoc + weasyprint
+The final section was storing data, I initially wanted to create my own binary file format like I usually do but due to time restraints I was unable to, instead "pickle" was used, a serialisation format python already has native support for.
+
+The array is serialised and written to a simple "data.bin" file which is then read from and depickled on boot.
+
+<img src="imgs/Screenshot%202026-12-03%20at%2010.02.04.png" height="200"/>
+
+Everything is tied together in the same "infinite game loop" used in CrazyEights as I find it a very clear system to use.
+
+All game logic and control is in the `Game` class and the leaderboard is put in its own `Leaderboard` class.
+
+This project was very easy to work with and has been designed to easily be extended in the future.
+
+###### built with padoc + weasyprint
