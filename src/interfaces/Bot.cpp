@@ -6,7 +6,8 @@
 #include <iostream>
 #include <list>
 #include <random>
-
+#include <array>
+#include <string>
 #include "../../include/Player.h"
 #include "../../include/GameState.h"
 

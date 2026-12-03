@@ -2,6 +2,7 @@ cmake_minimum_required(VERSION 4.3)
 project(CrazyEights)
 
 set(CMAKE_CXX_STANDARD 23)
+set(CMAKE_MSVC_RUNTIME_LIBRARY "MultiThreaded$<$<CONFIG:Debug>:Debug>")
 
 option(COMMANDLINE, "Enable Command Line only" ON)
 option(BOT, "simulate player play" OFF)

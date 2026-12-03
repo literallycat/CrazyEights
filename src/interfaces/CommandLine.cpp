@@ -6,7 +6,7 @@
 #include <list>
 #include "../../include/Player.h"
 #include "../../include/GameState.h"
-
+#include <string>
 using namespace std;
 
 int main() {
